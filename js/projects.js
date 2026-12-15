@@ -185,13 +185,13 @@ const PROJECTS = [
     year: "Varios",
     context: "Trabajo personal",
     role: "Fotografía",
-    tools: ["Cámara"],
+    tools: ["Cámara", "Lightroom", "Photoshop"],
     summary: "Fotografías propias.",
     editorial: {
       layout: "photo",
       image: "fondo.jpg",        // foto de fondo
       folder: "galeria",         // carpeta con las fotos: 01.jpg, 02.jpg, ...
-      count: 8,                  // cuántas fotos hay en la carpeta (01.jpg, 02.jpg...)
+      count: 11,                 // cuántas fotos hay en la carpeta (01.jpg, 02.jpg...)
       wide: [1, 2, 4, 5, 6, 7],  // números de las fotos horizontales (ocupan 2 columnas); las verticales (3 y 8) ocupan 1
       alts: [                    // texto alternativo de cada foto, en orden
         "Jinete galopando en un campo, entre una nube de polvo al atardecer",
@@ -201,7 +201,10 @@ const PROJECTS = [
         "Músico callejero tocando la guitarra en una plaza, mientras la gente camina",
         "Banda callejera con una batería pintada \"Calle Francia\" y una persona pasando en movimiento",
         "Gorra con un billete y pañuelos celestes y blancos",
-        "Guitarrista tocando una guitarra eléctrica frente a una pared de ladrillo, en blanco y negro"
+        "Guitarrista tocando una guitarra eléctrica frente a una pared de ladrillo, en blanco y negro",
+        "Bajista tocando con los ojos cerrados frente a un tronco de árbol",
+        "Baterista con anteojos de sol y guitarrista apoyado en una pared de ladrillo",
+        "Lechuza sobre un poste de alambrado al atardecer, con el campo desenfocado de fondo"
       ]
     },
     cover: "cover.svg",
@@ -245,6 +248,23 @@ const PROJECTS = [
     summary: "Proyecto a completar.",
     cover: "cover.svg",
     gallery: ["1.svg", "2.svg"],
+    featured: true
+  },
+  {
+    id: "P10",
+    slug: "futuro-educacion-2037",
+    categories: ["Futuros", "Research"],
+    thumbs: ["poster.jpg", "zine.jpg"],
+    title: "Futuro de la Educación 2037",
+    category: "Futuros · Fanzine",
+    year: "Primavera/Verano 2026",
+    context: "Escenarios Futuros, Universidad de San Andrés",
+    team: "Acin, Díaz Manini, Moreno Crotto y Sangra",
+    tools: ["Completar"],
+    summary: "¿Cuál es el futuro de la educación en C.A.B.A. en 2037? Un experimento con grupos mixtos y un fanzine de 8 páginas.",
+    editorial: { layout: "zine", sheet: "zine.jpg", poster: "poster.jpg" },
+    cover: "poster.jpg",
+    gallery: ["zine.jpg"],
     featured: true
   }
 ];

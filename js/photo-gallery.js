@@ -39,18 +39,18 @@ function initPhotoGallery(root, opts) {
   const N = opts.photos.length;
 
   /* ---------- 1) Armar el HTML ---------- */
-  const facts = opts.facts ? opts.facts.cloneNode(true) : null;   // copia de la barra de datos para ponerla sobre la foto
-  if (facts) facts.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+  const facts = opts.facts || null;   // la barra de datos: la movemos adentro del escenario, sobre la foto
 
   root.innerHTML = `
     <div class="ph${reduceMotion ? " ph--static" : ""}">
       <div class="ph__stage">
-        <div class="ph__bg"></div>
+        <div class="ph__bg"><div class="ph__bgimg is-on"></div><div class="ph__bgimg"></div></div>
         <div class="ph__veil"></div>
         <div class="ph__intro">
           <h1 class="ph__title"></h1>
         </div>
         <div class="ph__grid"></div>
+        <div class="ph__facts"></div>
       </div>
     </div>`;
   const ph = root.querySelector(".ph");
@@ -60,17 +60,25 @@ function initPhotoGallery(root, opts) {
   const intro = root.querySelector(".ph__intro");
   const grid = root.querySelector(".ph__grid");
   root.querySelector(".ph__title").textContent = opts.title;
-  if (facts) intro.appendChild(facts);
-  bg.style.backgroundImage = `url("${opts.image}")`;
+  const factsBox = root.querySelector(".ph__facts");
+  if (facts) factsBox.appendChild(facts);          // los datos quedan siempre abajo, sobre la imagen
+  bg.querySelector(".ph__bgimg").style.backgroundImage = `url("${opts.image}")`;
 
   // Variables CSS que usan los estilos
   ph.style.setProperty("--ph-scroll", CFG.SCROLL_SCREENS * 100 + "vh");
   ph.style.setProperty("--ph-radius", CFG.RADIUS + "px");
 
   // Las fotos. Si falta un archivo, queda el recuadro gris (la imagen rota se oculta).
-  const items = opts.photos.map((ph_) => {
+  const items = opts.photos.map((ph_, index) => {
     const fig = document.createElement("figure");
     fig.className = "ph__item";
+    fig.tabIndex = 0;                                    // se alcanza con Tab
+    fig.setAttribute("role", "button");
+    fig.setAttribute("aria-label", "Ampliar foto: " + ph_.alt);
+    fig.addEventListener("click", () => openZoom(index));
+    fig.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(index); }
+    });
     const img = document.createElement("img");
     img.src = ph_.src;
     img.alt = ph_.alt;
@@ -116,12 +124,22 @@ function initPhotoGallery(root, opts) {
       pos.push({ r, c, s });
       rows = Math.max(rows, r + 1);
     });
+    // Si la última fila no se llena, se centra
+    const last = pos.filter((q) => q.r === rows - 1);
+    const used = last.reduce((a, q) => a + q.s, 0);
+    const end = Math.max(...last.map((q) => q.c + q.s));
+    if (used < cols && end === used) {
+      const shift = Math.floor((cols - used) / 2);
+      last.forEach((q) => { q.c += shift; });
+    }
     return { pos, rows };
   }
 
   let overflow = 0;                  // cuánto sobra la grilla por arriba/abajo (solo en celular)
   function layout() {
-    const W = stage.clientWidth, H = stage.clientHeight;
+    const reserve = factsBox.offsetHeight;                       // alto que ocupan los datos de abajo
+    ph.style.setProperty("--ph-facts-h", reserve + "px");
+    const W = stage.clientWidth, H = stage.clientHeight - reserve;   // la grilla usa solo el espacio de arriba
     const cols = W <= 640 ? CFG.COLS_MOBILE : W <= 1024 ? CFG.COLS_TABLET : CFG.COLS;
     const { pos, rows } = pack(cols);
     const m = Math.max(24, Math.min(CFG.MARGIN, W * 0.05));
@@ -195,6 +213,88 @@ function initPhotoGallery(root, opts) {
     grid.style.transform = `translate3d(-50%, ${(-pan).toFixed(1)}px, 0)`;
   }
 
+  /* ---------- 5b) Tocar una foto: se agranda y pasa a ser el fondo ---------- */
+  // Fondo: dos capas que se funden entre sí (solo opacity), así no hay parpadeo al cambiar.
+  const layers = bg.querySelectorAll(".ph__bgimg");
+  let activeLayer = 0, currentBg = opts.image;
+  function setBackground(src) {
+    if (src === currentBg) return;
+    currentBg = src;
+    const pre = new Image();                                  // esperamos a que cargue para no parpadear
+    pre.onload = pre.onerror = () => {
+      if (currentBg !== src) return;                          // el usuario ya eligió otra
+      const next = layers[1 - activeLayer], prev = layers[activeLayer];
+      next.style.backgroundImage = `url("${src}")`;
+      next.classList.add("is-on");
+      prev.classList.remove("is-on");
+      activeLayer = 1 - activeLayer;
+    };
+    pre.src = src;
+  }
+
+  // Zoom: la foto viaja desde su lugar en la grilla hasta el centro (solo transform).
+  const ZOOM_MS = reduceMotion ? 0 : 550;
+  const ZOOM_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  let zoom = null;
+  function openZoom(i) {
+    if (zoom) return;
+    const fig = items[i], photo = opts.photos[i];
+    const thumb = fig.querySelector("img");
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const ratio = thumb.naturalWidth ? thumb.naturalWidth / thumb.naturalHeight : CFG.RATIO;
+    const w = Math.min(vw * 0.9, vh * 0.86 * ratio), h = w / ratio;           // entra entera en pantalla
+
+    const overlay = document.createElement("div");
+    overlay.className = "ph__zoom";
+    overlay.tabIndex = -1;
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", photo.alt);
+    const img = document.createElement("img");
+    img.src = photo.src;
+    img.alt = photo.alt;
+    img.style.cssText = `width:${w}px;height:${h}px;left:${(vw - w) / 2}px;top:${(vh - h) / 2}px;border-radius:${CFG.RADIUS}px`;
+    overlay.appendChild(img);
+    document.body.appendChild(overlay);
+
+    // Punto de partida: encima de la foto de la grilla (que se oculta mientras está agrandada)
+    const r = fig.getBoundingClientRect();
+    img.style.transition = "none";
+    img.style.transform = `translate3d(${r.left + r.width / 2 - vw / 2}px, ${r.top + r.height / 2 - vh / 2}px, 0) scale(${r.width / w})`;
+    fig.style.visibility = "hidden";
+    img.getBoundingClientRect();                                               // fuerza a aplicar el estado inicial
+    requestAnimationFrame(() => {
+      img.style.transition = `transform ${ZOOM_MS}ms ${ZOOM_EASE}`;
+      img.style.transform = "none";
+      overlay.classList.add("is-open");
+    });
+
+    zoom = { overlay, img, fig, vw, vh, w, h };
+    setBackground(photo.src);                                                  // ...y esa foto pasa a ser el fondo
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) closeZoom(); });   // tocar afuera = achicar
+    overlay.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });       // sin scroll mientras está abierta
+    overlay.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("keydown", onZoomKey);
+    window.addEventListener("resize", closeZoom);
+    overlay.focus({ preventScroll: true });
+  }
+  function onZoomKey(e) { if (e.key === "Escape") closeZoom(); }
+  function closeZoom() {
+    if (!zoom) return;
+    const { overlay, img, fig, vw, vh, w } = zoom;
+    zoom = null;
+    document.removeEventListener("keydown", onZoomKey);
+    window.removeEventListener("resize", closeZoom);
+    const r = fig.getBoundingClientRect();
+    img.style.transform = `translate3d(${r.left + r.width / 2 - vw / 2}px, ${r.top + r.height / 2 - vh / 2}px, 0) scale(${r.width / w})`;
+    overlay.classList.remove("is-open");
+    setTimeout(() => {
+      overlay.remove();
+      fig.style.visibility = "";
+      fig.focus({ preventScroll: true });
+    }, ZOOM_MS);
+  }
+
   /* ---------- 6) Reducir movimiento: todo visible, sin animación ---------- */
   if (reduceMotion) {
     bg.style.filter = `blur(${CFG.BLUR_MAX}px)`;
@@ -212,6 +312,8 @@ function initPhotoGallery(root, opts) {
     };
     items.forEach((el, i) => { if (wideFlags[i]) el.style.gridColumn = "span 2"; });
     layoutStatic();
+    ph.style.setProperty("--ph-facts-h", factsBox.offsetHeight + "px");
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ph.style.setProperty("--ph-facts-h", factsBox.offsetHeight + "px"));
     window.addEventListener("resize", layoutStatic);
     return;
   }
@@ -234,4 +336,5 @@ function initPhotoGallery(root, opts) {
   window.addEventListener("scroll", readScroll, { passive: true });
   window.addEventListener("resize", layout);
   layout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);   // las tipografías cambian el alto de los datos
 }

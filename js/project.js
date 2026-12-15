@@ -38,7 +38,11 @@
   const root = $("p-editorial");
   root.hidden = false;
 
-  if (e.layout === "photo") {
+  if (e.layout === "zine") {
+    // Fanzine 3D: se arma y se despliega al scrollear (js/zine-scroll.js)
+    root.classList.add("ed--zine");
+    initZine(root, { title: p.title, sheet: imgPath(p, e.sheet), poster: imgPath(p, e.poster) });
+  } else if (e.layout === "photo") {
     // Fotografía: una foto ocupa toda la pantalla de fondo y arriba van los textos (la barra de datos).
     // Al scrollear, la foto se desenfoca y aparece una galería de 20 fotos (js/photo-gallery.js).
     // Las fotos van en proyectos/P07-fotografia/galeria/01.jpg ... 20.jpg

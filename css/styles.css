@@ -340,32 +340,90 @@ body.home.show-nav .nav { opacity: 1; pointer-events: auto; }
 .ph__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }   /* queda pegado mientras scrolleás */
 .ph__bg {
   position: absolute; inset: 0; will-change: filter;
-  background-size: cover; background-position: center; background-repeat: no-repeat;
   transform: scale(1.08);                  /* un poco más grande para que el blur no deje bordes claros */
 }
+.ph__bgimg {                               /* dos capas: al elegir otra foto se funden entre sí */
+  position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+.ph__bgimg.is-on { opacity: 1; }
 .ph__veil { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 .ph__intro {                                /* título + datos, abajo sobre la foto */
   position: absolute; inset: 0; z-index: 2; will-change: transform, opacity;
-  display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 2vh;
+  display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: calc(var(--ph-facts-h, 150px) + 2vh);
   background: linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,0) 28%, rgba(0,0,0,0) 50%, rgba(0,0,0,.7));
 }
 .ph__title {
   font-family: var(--font-title); font-weight: 400; letter-spacing: -0.02em; line-height: 1;
   font-size: clamp(48px, 9vw, 150px); padding: 0 var(--pad); color: #fff;
 }
-.ph__intro .p-facts { margin-top: 5vh; border-color: rgba(255,255,255,.45); }
-.ph__intro .p-facts dt { color: rgba(255,255,255,.8); }
+/* Datos (Año, Contexto…): siempre abajo, sobre la imagen */
+.ph__facts {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0));   /* velo para que se lean sobre cualquier foto */
+  padding-top: 6vh;
+}
+.ph__facts .p-facts { margin: 0 var(--pad) 3vh; border-color: rgba(255,255,255,.45); }
+.ph__facts .p-facts dt { color: rgba(255,255,255,.8); }
 .ph__grid { position: absolute; left: 50%; z-index: 1; display: grid; transform: translate3d(-50%, 0, 0); }
 .ph__item {
   height: var(--ph-tile-h); overflow: hidden; background: var(--soft);
   border-radius: var(--ph-radius, 6px); opacity: 0; will-change: transform, opacity;
 }
 .ph__item img { width: 100%; height: 100%; object-fit: cover; }
+.ph__item { cursor: zoom-in; }
+.ph__item:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Foto agrandada: fondo oscuro y la foto al centro; tocar afuera la achica */
+.ph__zoom {
+  position: fixed; inset: 0; z-index: 600; background: rgba(0,0,0,0);
+  transition: background .5s cubic-bezier(.22, 1, .36, 1); cursor: zoom-out; overscroll-behavior: contain; outline: none;
+}
+.ph__zoom.is-open { background: rgba(0,0,0,.8); }
+.ph__zoom img { position: absolute; display: block; max-width: none; cursor: default; will-change: transform; }
 .has-photo .nav { color: #f2f2f2; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+
+/* =========================================================
+   FANZINE 3D (P10) — js/zine-scroll.js
+   ========================================================= */
+.p-main > .ed.ed--zine { margin-bottom: 0; }
+.zn { position: relative; height: calc(100vh + var(--zn-scroll, 500vh)); }   /* 1 pantalla + el recorrido del scroll */
+.zn__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }   /* queda pegado mientras scrolleás */
+.zn__scene { position: absolute; inset: 0; }                                  /* la perspectiva la pone el JS */
+.zn__bookwrap, .zn__card { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; will-change: transform; }
+.zn__book, .zn__leaf { transform-style: preserve-3d; }
+.zn__book { position: absolute; left: 50%; top: 50%; }
+.zn__floor {                              /* sombra suave del libro sobre la superficie */
+  position: absolute; left: 50%; top: 50%; transform-origin: 0 50%; pointer-events: none;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .55);
+}
+.zn__leaf { position: absolute; top: 0; transform-origin: 0 50%; will-change: transform; }   /* gira desde el lomo (izquierda) */
+.zn__cast {                               /* sombra que cae sobre la página de abajo mientras gira una hoja */
+  position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none;
+  background: linear-gradient(to right, rgba(0,0,0,.55), rgba(0,0,0,0) 85%);
+}
+.zn__face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; }
+.zn__face--back { transform: rotateY(180deg); }
+.zn__panel { position: absolute; inset: 0; background-size: 400% 200%; background-repeat: no-repeat; }
+.zn__panel--r { transform: rotate(180deg); }                                  /* los paneles de arriba del pliego están al revés */
+.zn__shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: linear-gradient(to right, rgba(0,0,0,.55), rgba(0,0,0,0) 75%); }
+.zn__face--back .zn__shade { background: linear-gradient(to left, rgba(0,0,0,.55), rgba(0,0,0,0) 75%); }
+.zn__face::after {                        /* pliegue del lomo */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 5%; pointer-events: none;
+  background: linear-gradient(to right, rgba(0,0,0,.28), rgba(0,0,0,0));
+}
+.zn__face--back::after { left: auto; right: 0; background: linear-gradient(to left, rgba(0,0,0,.28), rgba(0,0,0,0)); }
+.zn__card { opacity: 0; visibility: hidden; }
+.zn__card .zn__face { background-size: 100% 100%; background-repeat: no-repeat; box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+.zn__card .zn__face::after { display: none; }
+.zn__card-back { transform: rotateY(180deg); }
+/* Sin movimiento: pliego y afiche uno debajo del otro */
+.zn--static { height: auto; padding: 12vh var(--pad) 6vh; display: grid; gap: 6vh; }
+.zn--static img { width: 100%; max-width: 1200px; margin: 0 auto; }
 
 /* "Reducir movimiento": sin animación, grilla completa y fondo con blur fijo */
 .ph--static { height: auto; }
-.ph--static .ph__stage { position: relative; height: auto; min-height: 100vh; padding: 14vh 0 10vh; }
+.ph--static .ph__stage { position: relative; height: auto; min-height: 100vh; padding: 14vh 0 calc(10vh + var(--ph-facts-h, 150px)); }
 .ph--static .ph__intro { display: none; }
 .ph--static .ph__grid { position: relative; left: auto; transform: none; justify-content: center; }
 .ph--static .ph__item { opacity: 1; }
