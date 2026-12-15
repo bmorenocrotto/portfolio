@@ -35,21 +35,25 @@
     </div>
   </section>
 
-  <!-- ===== RULETA =====
-       La sección es alta a propósito: mientras scrolleás,
-       el "escenario" queda fijo y la rueda gira. -->
-  <section id="trabajos" class="wheel-section">
-    <div class="wheel-stage">
-      <div class="ring" id="ring"></div>
+  <!-- ===== ESFERA 3D =====
+       Las miniaturas de todos los proyectos giran sobre una esfera (js/sphere.js).
+       - filters: botones para filtrar por categoría (los arma sphere.js)
+       - sphere-view: el "escenario" con perspectiva; adentro va sphere-world, que gira
+       - sphere-tooltip: el cartelito con el título al pasar el mouse -->
+  <section id="trabajos" class="sphere-section">
+    <div class="sphere-stage" id="sphere-stage">
+      <nav class="filters" id="filters" aria-label="Filtrar proyectos por categoría"></nav>
 
-      <div class="wheel-center">
-        <h1 class="wheel-center__brand">Portfolio de Belén.</h1>
-        <p class="wheel-center__now"><span id="active-num">P01</span> <span id="active-title">Proyecto</span></p>
-        <p class="wheel-center__meta" id="active-meta">Categoría</p>
-        <a class="btn" id="active-link" href="#">Ver proyecto</a>
+      <div class="sphere-center">
+        <h1 class="sphere-center__brand">Portfolio de Belén.</h1>
       </div>
 
-      <p class="scroll-hint">Scrolleá para girar</p>
+      <div class="sphere-view" id="sphere-view">
+        <div class="sphere-world" id="sphere-world"></div>
+      </div>
+
+      <span class="sphere-tooltip" id="sphere-tooltip" aria-hidden="true"></span>
+      <p class="sphere-hint" id="sphere-hint">Arrastrá para girar · Ctrl + rueda para zoom</p>
     </div>
   </section>
 
@@ -91,6 +95,6 @@
 
   <script src="js/projects.js"></script>
   <script src="js/intro.js"></script>
-  <script src="js/wheel.js"></script>
+  <script src="js/sphere.js"></script>
 </body>
 </html>
