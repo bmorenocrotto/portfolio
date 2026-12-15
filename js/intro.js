@@ -1,7 +1,7 @@
 /* =========================================================
    PORTADA — el caballo corre en el lugar (sprite en CSS).
    Al scrollear, se va corriendo hacia la derecha y sale de
-   la pantalla; después aparece la esfera de trabajos (se funde mientras él se va).
+   la pantalla; después aparece la ruleta de trabajos.
    ========================================================= */
 
 (function () {
@@ -15,9 +15,6 @@
 
   const wheel = document.getElementById("trabajos");
   const hint = document.querySelector(".intro__hint");
-  // Tramo del scroll (0 a 1) en el que la esfera pasa de invisible a visible
-  const START = 0.05, END = 0.45;
-  let revealed = false;
   let target = 0;
   let current = 0;
 
@@ -45,16 +42,6 @@
     horse.style.transform = `translate3d(${eased * distance * 1.05}px, 0, 0)`;
     requestAnimationFrame(render);
   }
-
-  // El link "Trabajos" lleva al punto donde la esfera ya se ve completa
-  function goToSphere(smooth) {
-    const top = section.offsetTop + (section.offsetHeight - window.innerHeight) * 0.6;
-    window.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
-  }
-  document.querySelectorAll('a[href="#trabajos"]').forEach(function (a) {
-    a.addEventListener("click", function (e) { e.preventDefault(); goToSphere(true); });
-  });
-  if (location.hash === "#trabajos") goToSphere(false);
 
   window.addEventListener("scroll", readScroll, { passive: true });
   window.addEventListener("resize", readScroll);

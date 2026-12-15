@@ -98,12 +98,6 @@ body.home.show-nav .nav { opacity: 1; pointer-events: auto; }
    ubicada en 3D con rotateY / rotateX / translateZ.
    ========================================================= */
 .sphere-section { position: relative; height: 100vh; min-height: 560px; }
-/* En la home la esfera vive dentro de la portada: queda pegada a la pantalla, arriba del caballo,
-   y js/intro.js le sube la opacidad de 0 a 1 mientras el caballo se va corriendo. */
-.intro > .sphere-section {
-  position: sticky; top: 0; margin-top: -100vh; min-height: 0;
-  opacity: 0; pointer-events: none;
-}
 .sphere-stage { position: relative; height: 100%; overflow: hidden; user-select: none; -webkit-user-select: none; }
 
 .sphere-view {
