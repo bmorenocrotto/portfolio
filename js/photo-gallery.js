@@ -74,9 +74,11 @@ function initPhotoGallery(root, opts) {
     const img = document.createElement("img");
     img.src = ph_.src;
     img.alt = ph_.alt;
-    img.loading = "lazy";            // se cargan a medida que hacen falta
+    // Sin loading="lazy": en algunos visores (como el navegador integrado de VS Code) las fotos
+    // quedaban sin cargar. Son pocas y livianas, así que se cargan todas al abrir la página.
+    img.loading = "eager";
     img.decoding = "async";
-    img.addEventListener("error", () => { img.style.visibility = "hidden"; });
+    img.addEventListener("error", () => { img.style.visibility = "hidden"; console.warn("No se pudo cargar la foto:", ph_.src); });
     fig.appendChild(img);
     grid.appendChild(fig);
     return fig;
