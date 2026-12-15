@@ -16,6 +16,8 @@ const PROJECTS = [
   {
     id: "P01",
     slug: "guino",
+    categories: ["App", "Branding", "UX"],
+    thumbs: ["mockup-afiches.png", "mockup-via-publica.png", "marco-iphone.png"],
     designFest: true,   // muestra el sello de Design Fest
     title: "Guiño",
     category: "Startup · Producto · Pitch",
@@ -45,6 +47,8 @@ const PROJECTS = [
   {
     id: "P02",
     slug: "pedalito",
+    categories: ["Web", "UX", "Data"],
+    thumbs: ["personaje-1.png", "personaje-3.png", "marco-iphone.png"],
     designFest: true,   // muestra el sello de Design Fest
     title: "Pedalito",
     category: "App web · IA integrada",
@@ -74,6 +78,8 @@ const PROJECTS = [
   {
     id: "P03",
     slug: "artistas-callejeros",
+    categories: ["Editorial", "Ilustración"],
+    thumbs: ["foto-01.jpg", "foto-02.jpg", "foto-03.jpg", "foto-04.jpg", "foto-05.jpg", "foto-06.jpg", "foto-07.jpg", "foto-08.jpg", "foto-09.jpg", "foto-10.jpg", "foto-11.jpg", "foto-12.jpg"],
     designFest: true,   // muestra el sello de Design Fest
     title: "Artistas Callejeros",
     category: "Editorial · Ilustración",
@@ -125,6 +131,8 @@ const PROJECTS = [
   {
     id: "P04",
     slug: "elisava",
+    categories: ["Futuros", "Research"],
+    thumbs: ["cover.svg", "1.svg", "2.svg"],
     title: "Futuros × Elisava",
     category: "Futuros y tendencias",
     year: "Completar",
@@ -139,6 +147,8 @@ const PROJECTS = [
   {
     id: "P05",
     slug: "objetos-conectados",
+    categories: ["Objetos", "Interacción"],
+    thumbs: ["cover.svg", "1.svg", "2.svg"],
     title: "Objetos conectados",
     category: "Objetos conectados",
     year: "Completar",
@@ -153,6 +163,8 @@ const PROJECTS = [
   {
     id: "P06",
     slug: "invap",
+    categories: ["Futuros", "Research"],
+    thumbs: ["cover.svg", "1.svg", "2.svg"],
     title: "INVAP",
     category: "Prospectiva y futuros",
     year: "Completar",
@@ -167,6 +179,8 @@ const PROJECTS = [
   {
     id: "P07",
     slug: "fotografia",
+    categories: ["Fotografía"],
+    thumbs: ["cover.svg", "1.svg", "2.svg"],
     title: "Fotografía",
     category: "Fotografía",
     year: "Varios",
@@ -181,6 +195,8 @@ const PROJECTS = [
   {
     id: "P08",
     slug: "nadmana",
+    categories: ["Branding", "Web"],
+    thumbs: ["cover.svg", "1.svg", "2.svg"],
     title: "Nadmana",
     category: "Identidad · Web",
     year: "2026",
@@ -188,6 +204,22 @@ const PROJECTS = [
     role: "Identidad y desarrollo web",
     tools: ["VS Code", "GitHub", "Netlify"],
     summary: "Identidad y sitio web, diseñados y publicados de punta a punta.",
+    cover: "cover.svg",
+    gallery: ["1.svg", "2.svg"],
+    featured: true
+  },
+  {
+    id: "P09",
+    slug: "proyecto-9",
+    categories: ["A completar"],
+    thumbs: ["cover.svg", "1.svg", "2.svg"],
+    title: "Proyecto 9",
+    category: "A completar",
+    year: "Completar",
+    context: "Completar",
+    role: "Completar",
+    tools: ["Completar"],
+    summary: "Proyecto a completar.",
     cover: "cover.svg",
     gallery: ["1.svg", "2.svg"],
     featured: true
