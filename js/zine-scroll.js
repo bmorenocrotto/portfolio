@@ -24,6 +24,7 @@ function initZine(root, opts) {
     SMOOTH: 0.16,          // suavizado del scroll (0.05 muy suave · 0.3 casi directo)
     PAGE_RATIO: 600 / 848.5, // proporción de cada panel (ancho / alto): el pliego es 4×2 paneles
     SHEET_RATIO: 2400 / 1697, // proporción del pliego y del afiche
+    SHEET_SIZE: 0.7,       // tamaño del pliego y del afiche en pantalla (1 = lo más grande que entra · 0.7 = 30 % más chico)
     // Tramos del scroll (0 a 1): [desde, hasta]
     STEPS: {
       turn1: [0.06, 0.20],   // 2) se da vuelta la tapa → pág. 1 | pág. 2
@@ -123,7 +124,7 @@ function initZine(root, opts) {
     pw = Math.min(hmax * CFG.PAGE_RATIO, vw * 0.46);                 // que entre abierto (2 páginas)
     ph = pw / CFG.PAGE_RATIO;
     Sc = Math.max(1, Math.min((CFG.CLOSED_WIDTH * vw) / pw, (vh * 0.86) / ph));   // zoom del libro cerrado
-    sw = Math.min(vw * 0.94, vh * 0.82 * CFG.SHEET_RATIO);           // pliego entero
+    sw = Math.min(vw * 0.94, vh * 0.82 * CFG.SHEET_RATIO * CFG.SHEET_SIZE);           // pliego entero
     sh = sw / CFG.SHEET_RATIO;
 
     scene.style.perspective = Math.max(vw, vh) * 1.6 + "px";
