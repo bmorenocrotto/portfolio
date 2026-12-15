@@ -185,15 +185,17 @@ body.home.show-nav .nav { opacity: 1; pointer-events: auto; }
    SOBRE MÍ
    ========================================================= */
 .about { padding: 18vh var(--pad) 14vh; border-top: 1px solid var(--line); }
+.about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 120px); align-items: center; }
+.about__photo { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; background: var(--soft); }
+.about__text { justify-self: end; max-width: 30ch; }
 .about__statement {
   font-family: var(--font-title); font-weight: 500;
-  font-size: clamp(22px, 2.6vw, 40px);
+  font-size: clamp(22px, 2.4vw, 38px);
   letter-spacing: -0.02em; line-height: 1.15;
-  max-width: 28ch;
 }
 .about__statement mark { background: none; color: inherit; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .about__cols {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px;
   margin-top: 10vh; padding-top: 28px; border-top: 1px solid var(--line);
 }
 .about__cols h3 { font-size: 16px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
@@ -323,6 +325,9 @@ body.home.show-nav .nav { opacity: 1; pointer-events: auto; }
    ========================================================= */
 @media (max-width: 800px) {
   .about__cols, .p-facts { grid-template-columns: 1fr 1fr; }
+  .about__grid { grid-template-columns: 1fr; }
+  .about__photo { max-width: 280px; }
+  .about__text { justify-self: start; }
   .ed__split { padding: 12vh var(--pad) 0; grid-template-columns: 1fr; row-gap: 6vh; min-height: 0; }
   .ed__split .ed__phone { height: 60vh; justify-self: center; }
   .ed__info-body { margin-left: 0; max-width: none; }
