@@ -93,7 +93,9 @@
 
   /* ---------- 3) Posiciones: esfera o anillo ---------- */
   function matches(t) {
-    return !activeTag || (t.project.categories || []).indexOf(activeTag) !== -1;
+    if (!activeTag) return true;
+    var cats = t.project.categories || [];
+    return activeTag.tags.some(function (c) { return cats.indexOf(c) !== -1; });
   }
 
   // El transform SIEMPRE tiene las mismas 4 funciones, en el mismo orden,
@@ -144,33 +146,35 @@
   tiles.forEach(function (t) { t.el.style.transform = tf(t.theta, t.phi, 0, 0.2); });
 
   /* ---------- 5) Filtros (pastillas) ---------- */
-  var tags = [];
-  PROJECTS.forEach(function (p) {
-    (p.categories || []).forEach(function (c) { if (tags.indexOf(c) === -1) tags.push(c); });
-  });
+  // Cada pastilla agrupa una o más categorías de projects.js
+  var FILTERS = [
+    { key: "todo",       label: "Todo",        tags: null },
+    { key: "apps-webs",  label: "Apps / Webs", tags: ["App", "Web"] },
+    { key: "fotografia", label: "Fotografía",  tags: ["Fotografía"] },
+    { key: "futuros",    label: "Futuros",     tags: ["Futuros"] },
+    { key: "objetos",    label: "Objetos",     tags: ["Objetos"] }
+  ];
 
   var pills = [];
-  function addPill(label, tag) {
+  FILTERS.forEach(function (f) {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "pill";
-    b.textContent = label;
+    b.textContent = f.label;
     b.setAttribute("aria-pressed", "false");
-    b.addEventListener("click", function () { setTag(tag); });
+    b.addEventListener("click", function () { setTag(f); });
     filters.appendChild(b);
-    pills.push({ el: b, tag: tag });
-  }
-  addPill("All", null);
-  tags.forEach(function (t) { addPill(t, t); });
+    pills.push({ el: b, f: f });
+  });
 
-  function setTag(tag, silent) {
-    activeTag = tag;
-    pills.forEach(function (p) { p.el.setAttribute("aria-pressed", p.tag === tag ? "true" : "false"); });
+  function setTag(f, silent) {
+    activeTag = f.tags ? f : null;                 // null = mostrar todo
+    pills.forEach(function (p) { p.el.setAttribute("aria-pressed", p.f === f ? "true" : "false"); });
     applyLayout();
     if (!silent) {
       try {                                        // en file:// el navegador puede negarse
         var url = new URL(window.location.href);
-        if (tag) url.searchParams.set("tag", tag); else url.searchParams.delete("tag");
+        if (activeTag) url.searchParams.set("tag", f.key); else url.searchParams.delete("tag");
         history.replaceState(null, "", url);
       } catch (e) { /* no pasa nada */ }
     }
@@ -180,8 +184,8 @@
   (function () {
     var wanted = null;
     try { wanted = new URLSearchParams(window.location.search).get("tag"); } catch (e) {}
-    var found = null;
-    if (wanted) tags.forEach(function (t) { if (t.toLowerCase() === wanted.toLowerCase()) found = t; });
+    var found = FILTERS[0];
+    FILTERS.forEach(function (f) { if (f.key === wanted) found = f; });
     setTag(found, true);
   })();
 

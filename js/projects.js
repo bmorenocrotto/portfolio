@@ -83,10 +83,10 @@ const PROJECTS = [
     designFest: true,   // muestra el sello de Design Fest
     title: "Artistas Callejeros",
     category: "Editorial · Ilustración",
-    year: "Completar",
+    year: "1° Semestre 2026",
     context: "Libro",
-    role: "Narrativa, ilustraciones, textos y armado del libro",
-    tools: ["Completar"],
+    role: "Narrativa, fotografía, edición de imágenes, textos y armado del libro en equipo",
+    tools: ["Fotografía", "Photoshop", "Illustrator"],
     summary: "Un libro sobre artistas callejeros: de la narrativa y las ilustraciones al armado final.",
     // Layout "book" (basado en la captura del Behance). Cada bloque se posiciona en vw:
     //   x = margen izquierdo · w = ancho · mt = espacio arriba · gap = espacio entre foto y texto
