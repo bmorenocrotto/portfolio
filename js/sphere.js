@@ -310,14 +310,18 @@
   function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
   function stop() { running = false; }
 
+  // En la home, intro.js avisa ("sphere-reveal") cuando la esfera empieza a aparecer sobre el caballo
+  var hasIntro = !!document.querySelector(".intro");
+  window.addEventListener("sphere-reveal", playIntro);
+
   // Solo corremos el loop (y lanzamos la intro) cuando la sección se ve
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
-      if (visible) { start(); if (entries[0].intersectionRatio >= 0.3) playIntro(); }
+      if (visible) { start(); if (!hasIntro && entries[0].intersectionRatio >= 0.3) playIntro(); }
       else stop();
     }, { threshold: [0, 0.3] }).observe(stage);
-  } else { start(); playIntro(); }
+  } else { start(); if (!hasIntro) playIntro(); }
 
   /* ---------- 10) Arranque ---------- */
   measure();

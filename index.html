@@ -33,28 +33,28 @@
       <div class="horse" id="horse" role="img" aria-label="Caballo dibujado a lápiz corriendo"></div>
       <p class="intro__hint">Scrolleá</p>
     </div>
-  </section>
 
-  <!-- ===== ESFERA 3D =====
-       Las miniaturas de todos los proyectos giran sobre una esfera (js/sphere.js).
-       - filters: botones para filtrar por categoría (los arma sphere.js)
-       - sphere-view: el "escenario" con perspectiva; adentro va sphere-world, que gira
-       - sphere-tooltip: el cartelito con el título al pasar el mouse -->
-  <section id="trabajos" class="sphere-section">
-    <div class="sphere-stage" id="sphere-stage">
-      <nav class="filters" id="filters" aria-label="Filtrar proyectos por categoría"></nav>
+    <!-- ===== ESFERA 3D (aparece sobre el caballo mientras él se va; ver js/intro.js) =====
+         Las miniaturas de todos los proyectos giran sobre una esfera (js/sphere.js).
+         - filters: botones para filtrar por categoría (los arma sphere.js)
+         - sphere-view: el "escenario" con perspectiva; adentro va sphere-world, que gira
+         - sphere-tooltip: el cartelito con el título al pasar el mouse -->
+    <section id="trabajos" class="sphere-section">
+      <div class="sphere-stage" id="sphere-stage">
+        <nav class="filters" id="filters" aria-label="Filtrar proyectos por categoría"></nav>
 
-      <div class="sphere-center">
-        <h1 class="sphere-center__brand">Portfolio de Belén.</h1>
+        <div class="sphere-center">
+          <h1 class="sphere-center__brand">Portfolio de Belén.</h1>
+        </div>
+
+        <div class="sphere-view" id="sphere-view">
+          <div class="sphere-world" id="sphere-world"></div>
+        </div>
+
+        <span class="sphere-tooltip" id="sphere-tooltip" aria-hidden="true"></span>
+        <p class="sphere-hint" id="sphere-hint">Arrastrá para girar · Ctrl + rueda para zoom</p>
       </div>
-
-      <div class="sphere-view" id="sphere-view">
-        <div class="sphere-world" id="sphere-world"></div>
-      </div>
-
-      <span class="sphere-tooltip" id="sphere-tooltip" aria-hidden="true"></span>
-      <p class="sphere-hint" id="sphere-hint">Arrastrá para girar · Ctrl + rueda para zoom</p>
-    </div>
+    </section>
   </section>
 
   <!-- ===== SOBRE MÍ ===== -->
