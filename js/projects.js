@@ -187,6 +187,23 @@ const PROJECTS = [
     role: "Fotografía",
     tools: ["Cámara"],
     summary: "Fotografías propias.",
+    editorial: {
+      layout: "photo",
+      image: "fondo.jpg",        // foto de fondo
+      folder: "galeria",         // carpeta con las fotos: 01.jpg, 02.jpg, ...
+      count: 8,                  // cuántas fotos hay en la carpeta (01.jpg, 02.jpg...)
+      wide: [1, 2, 4, 5, 6, 7],  // números de las fotos horizontales (ocupan 2 columnas); las verticales (3 y 8) ocupan 1
+      alts: [                    // texto alternativo de cada foto, en orden
+        "Jinete galopando en un campo, entre una nube de polvo al atardecer",
+        "Una yegua y su potrillo en un campo, con un galpón de techo rojo detrás",
+        "Cortinas largas de tela beige junto a una ventana con persiana oscura",
+        "Living luminoso con sillones blancos, mesas ratonas negras y lámparas de papel",
+        "Músico callejero tocando la guitarra en una plaza, mientras la gente camina",
+        "Banda callejera con una batería pintada \"Calle Francia\" y una persona pasando en movimiento",
+        "Gorra con un billete y pañuelos celestes y blancos",
+        "Guitarrista tocando una guitarra eléctrica frente a una pared de ladrillo, en blanco y negro"
+      ]
+    },
     cover: "cover.svg",
     gallery: ["1.svg", "2.svg"],
     featured: true

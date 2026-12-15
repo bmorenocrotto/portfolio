@@ -1,0 +1,3 @@
+Fotos de la galería de Fotografía: 01.jpg, 02.jpg, 03.jpg ...
+Para agregar más: sumá el archivo con el siguiente número y cambiá "count" y "alts" en js/projects.js (proyecto Fotografía).
+Tamaño recomendado: unos 1600 px del lado más largo, menos de 400 KB cada una.

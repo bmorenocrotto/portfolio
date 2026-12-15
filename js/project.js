@@ -38,7 +38,18 @@
   const root = $("p-editorial");
   root.hidden = false;
 
-  if (e.layout === "site") {
+  if (e.layout === "photo") {
+    // Fotografía: una foto ocupa toda la pantalla de fondo y arriba van los textos (la barra de datos).
+    // Al scrollear, la foto se desenfoca y aparece una galería de 20 fotos (js/photo-gallery.js).
+    // Las fotos van en proyectos/P07-fotografia/galeria/01.jpg ... 20.jpg
+    document.body.classList.add("has-photo");
+    root.classList.add("ed--photo");
+    const photos = Array.from({ length: e.count || 20 }, (_, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      return { wide: (e.wide || []).includes(i + 1), src: imgPath(p, `${e.folder || "galeria"}/${n}.jpg`), alt: (e.alts && e.alts[i]) || `Fotografía ${n} de Belén` };
+    });
+    initPhotoGallery(root, { title: p.title, image: imgPath(p, e.image), photos, facts: document.querySelector(".p-facts") });
+  } else if (e.layout === "site") {
     // Nadmana: título y texto a la izquierda; a la derecha, el sitio real dentro de un marco
     // donde se puede scrollear y navegar (iframe).
     root.classList.add("ed--site");
