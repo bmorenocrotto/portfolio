@@ -1,0 +1,319 @@
+/* =========================================================
+   ESTILOS DEL PORTFOLIO — blanco y negro (solo las imágenes
+   tienen color). Cambiá colores y tipografías acá arriba
+   (variables) y se actualiza todo el sitio.
+   Diseño base: Figma "Portfolio" (home con anillo + Guiño).
+   ========================================================= */
+
+:root {
+  --bg: #141414;          /* gris muy oscuro */
+  --ink: #f2f2f2;         /* texto: blanco suave */
+  --muted: #8f8f8f;
+  --soft: #262626;        /* fondo de las tarjetas mientras carga la imagen */
+  --line: rgba(255, 255, 255, 0.14);
+
+  --font-title: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; /* títulos de proyecto */
+  --font-cond: "Barlow Condensed", "Arial Narrow", sans-serif;   /* títulos y textos condensados */
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; /* textos */
+
+  --pad: clamp(20px, 5.8vw, 100px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--ink); color: var(--bg); }
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; z-index: 500;
+  padding: 28px var(--pad);
+  color: #737373;                       /* gris, ~45 % de desaturación del negro */
+  transition: opacity .4s ease;
+}
+/* En la home el menú aparece recién al llegar a la ruleta (js/intro.js) */
+body.home .nav { opacity: 0; pointer-events: none; }
+body.home.show-nav .nav { opacity: 1; pointer-events: auto; }
+.nav__links { display: flex; flex-direction: row; align-items: baseline; gap: 18px; font-family: var(--font-mono); font-size: 12px; font-weight: 400; line-height: 1.5; }
+.nav__links a:hover { color: var(--ink); }
+.nav__links a { position: relative; }
+.nav__links a::after {
+  content: ""; position: absolute; left: 0; bottom: -3px; height: 1px; width: 0;
+  background: currentColor; transition: width .3s ease;
+}
+.nav__links a:hover::after { width: 100%; }
+
+/* ---------- Botón ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
+  padding: 7px 16px; border-radius: 999px;
+  font-family: var(--font-title); font-size: 11px; font-weight: 500;
+  transition: background .25s, color .25s;
+}
+.btn:hover { background: var(--bg); color: var(--ink); }
+
+/* =========================================================
+   PORTADA — caballo corriendo (sprite de 14 fotogramas 600×327)
+   ========================================================= */
+.intro { position: relative; height: 220vh; }   /* 120vh de scroll para que se vaya */
+.intro__stage {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  display: grid; place-items: center;
+}
+.horse {
+  --w: clamp(260px, 38vw, 640px);
+  width: var(--w); aspect-ratio: 600 / 327;
+  background: url("../assets/caballo/potranca_galope_lapiz_sprite.png") 0 0 / calc(var(--w) * 14) 100% no-repeat;
+  animation: gallop 1.12s steps(14) infinite;   /* 80 ms por fotograma, sin interpolar */
+  will-change: transform;
+}
+@keyframes gallop { to { background-position-x: calc(var(--w) * -14); } }
+.intro__hint {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+  font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+
+/* =========================================================
+   RULETA (home) — anillo de tarjetas inclinadas
+   ========================================================= */
+.wheel-section { position: relative; }          /* alto lo pone wheel.js */
+.wheel-stage {
+  position: sticky; top: 0;
+  height: 100vh; overflow: hidden;
+}
+.ring { position: absolute; inset: 0; }
+.card {
+  position: absolute; top: 0; left: 0;
+  transform-origin: center center;
+  will-change: transform;
+  overflow: hidden;
+  background: var(--soft);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .55);   /* sombra muy difusa */
+  transition: opacity .4s ease;
+}
+.card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.card__label {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 6px 8px;
+  font-size: 9px; line-height: 1.2;
+  color: #fff; background: rgba(0, 0, 0, .7);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; transition: opacity .25s;
+}
+.card:hover .card__label, .card:focus-visible .card__label { opacity: 1; }
+.card:hover img { transform: scale(1.06); }
+.card:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.wheel-center {
+  position: absolute; left: 50%; top: 70%; transform: translate(-50%, -50%);
+  width: min(360px, 90vw);
+  text-align: center; z-index: 200;
+  font-family: var(--font-title);
+}
+.wheel-center__brand { font-weight: 500; font-size: 15px; letter-spacing: -0.01em; line-height: 1.2; }
+.wheel-center__now { margin-top: 6px; font-size: 12px; color: var(--muted); }
+#active-title { display: inline-block; }
+#active-title.swap { animation: swap .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.wheel-center__meta { font-size: 12px; color: var(--muted); margin: 2px 0 18px; }
+
+.scroll-hint {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+  font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+
+/* =========================================================
+   SOBRE MÍ
+   ========================================================= */
+.about { padding: 18vh var(--pad) 14vh; border-top: 1px solid var(--line); }
+.about__statement {
+  font-family: var(--font-title); font-weight: 500;
+  font-size: clamp(22px, 2.6vw, 40px);
+  letter-spacing: -0.02em; line-height: 1.15;
+  max-width: 28ch;
+}
+.about__statement mark { background: none; color: inherit; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.about__cols {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+  margin-top: 10vh; padding-top: 28px; border-top: 1px solid var(--line);
+}
+.about__cols h3 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+.about__cols p { color: var(--muted); max-width: 34ch; }
+
+/* =========================================================
+   CONTACTO
+   ========================================================= */
+.contact { padding: 14vh var(--pad); border-top: 1px solid var(--line); }
+.contact__mail {
+  display: block;
+  font-family: var(--font-title); font-weight: 500;
+  font-size: clamp(40px, 8vw, 130px);
+  letter-spacing: -0.04em; line-height: .95;
+  text-transform: uppercase;
+  transition: letter-spacing .4s ease;
+}
+.contact__mail:hover { letter-spacing: -0.01em; }
+.contact__links { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; }
+.contact__links a { border-bottom: 1px solid var(--ink); }
+
+.footer { padding: 26px var(--pad); font-size: 11px; color: var(--muted); }
+
+/* =========================================================
+   PÁGINA DE PROYECTO — layout editorial (Figma: Guiño)
+   ========================================================= */
+.ed { padding-top: 0; }
+.ed__row {
+  display: grid;
+  grid-template-columns: 27fr 53.8fr;
+  column-gap: 13vw;
+  padding: 0 var(--pad);
+}
+.ed__text { align-self: center; padding: 18vh 0 8vh; }
+.ed__title {
+  font-family: var(--font-title); font-weight: 600;
+  font-size: clamp(44px, 5.2vw, 90px);
+  letter-spacing: -0.02em; line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 4vh;
+}
+.ed__copy { display: grid; gap: 1.4em; font-size: clamp(11px, 0.82vw, 13px); line-height: 1.55; }
+.ed__imgs { display: grid; gap: 20px; }
+.ed__imgs img { width: 100%; height: auto; }
+
+/* iPhone flotando: entra entero en la pantalla, con aire arriba y abajo */
+.ed__row--phone {
+  grid-template-columns: 26vw auto 1fr;
+  column-gap: 0;
+  min-height: 100vh; padding-left: 0; padding-right: 0;
+  align-items: center;
+}
+.ed__phone {
+  grid-column: 2; height: 70vh; width: auto; max-width: 100%;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .6));
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float { 50% { transform: translateY(-14px); } }
+.ed__row--phone .ed__copy { grid-column: 3; margin-left: 6vw; max-width: 25vw; align-self: end; margin-bottom: 18vh; }
+
+/* Pedalito (Figma, frame 1728×1117): iPhone izquierda, texto derecha, tira en loop, texto abajo */
+.ed__split {
+  min-height: 100vh; padding: 8vh 0 0 13.5vw;
+  display: grid; grid-template-columns: 28.9vw 1fr; column-gap: 16.8vw; align-items: start;
+}
+.ed__split .ed__phone { grid-column: 1; height: 79vh; }
+.ed__info { padding-top: 7vh; }
+.ed--split .ed__title { font-family: var(--font-mono); font-weight: 300; text-transform: none; font-size: clamp(44px, 5.6vw, 96px); margin-bottom: 1.2vh; }
+.ed__sub { font-size: clamp(11px, 0.82vw, 13px); }
+.ed__info-body { margin: 2.2vh 0 0 4.1vw; max-width: 29.6vw; }
+.badge-df.badge-df--inline { position: static; display: block; margin-top: 4vh; width: 9.9vw; transform: rotate(0); }
+.badge-df.badge-df--inline:hover { transform: rotate(-8deg) scale(1.08); }
+
+/* Tira de personajes: se mueve de izquierda a derecha, sin parar */
+.marquee { overflow: hidden; margin-top: 5vh; }
+.marquee__track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee__track img { width: 9.6vw; height: auto; margin-right: 8.8vw; flex: none; }
+@keyframes marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+.ed__low { padding: 31vh 0 0 4.2vw; }
+.ed__low .ed__copy { max-width: 37vw; }
+
+/* Artistas Callejeros ("book"): bloques posicionados con variables en vw (ver projects.js) */
+.ed--book { padding-top: 14vh; }
+.bk { margin-top: var(--mt); }
+.bk img { display: block; height: auto; }
+.bk-intro { margin-left: var(--x); width: var(--w); font-family: var(--font-cond); font-weight: 500; text-transform: uppercase; font-size: clamp(12px, 1.15vw, 18px); line-height: 1.3; letter-spacing: .01em; }
+.bk-intro p + p { margin-top: 1.9vw; }
+.bk-photo img { margin-left: var(--x); width: var(--w); }
+.bk-full img { width: 100%; }
+.bk-pair { display: grid; grid-template-columns: repeat(2, var(--w)); gap: var(--gap); margin-left: var(--x); }
+.bk-pair img { width: 100%; }
+.bk-pt, .bk-tp { display: flex; align-items: var(--al); margin-left: var(--x); }
+.bk-pt img { width: var(--w); flex: none; }
+.bk-pt .bk-note { margin-left: var(--gap); }
+.bk-tp img { width: var(--w); flex: none; margin-left: var(--gap); }
+.bk-note { width: var(--tw); flex: none; }
+.bk-note h2 { font-family: var(--font-cond); font-weight: 600; text-transform: uppercase; font-size: clamp(12px, 1.15vw, 18px); line-height: 1.1; margin-bottom: 1.8vw; }
+.bk-note--right h2 { text-align: right; }
+.bk-quote { font-family: var(--font-mono); text-transform: uppercase; font-size: clamp(10px, .93vw, 14px); line-height: 1.5; }
+.bk-handle { display: block; margin-top: .2em; font-family: var(--font-mono); text-transform: uppercase; font-size: clamp(8px, .7vw, 11px); color: var(--muted); }
+
+/* Datos del proyecto: siempre al final de la página */
+.p-main { position: relative; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Sello Design Fest: arriba a la derecha, pisando la esquina de la primera imagen */
+.badge-df {
+  position: absolute; z-index: 10;
+  top: 7.4vh; right: 0.9vw;
+  width: clamp(80px, 9.9vw, 190px); height: auto;
+  transform: rotate(12deg);
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.badge-df:hover { transform: rotate(-8deg) scale(1.08); }
+.p-facts {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  margin: 12vh var(--pad) 6vh; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  margin-top: auto; padding-top: 24px;
+}
+.p-facts dt { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.p-facts dd { font-size: 13px; }
+.p-main > .ed { margin-bottom: 12vh; }
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 800px) {
+  .about__cols, .p-facts { grid-template-columns: 1fr 1fr; }
+  .ed__split { padding: 12vh var(--pad) 0; grid-template-columns: 1fr; row-gap: 6vh; min-height: 0; }
+  .ed__split .ed__phone { height: 60vh; justify-self: center; }
+  .ed__info-body { margin-left: 0; max-width: none; }
+  .badge-df.badge-df--inline { width: 90px; }
+  .ed__low { padding: 10vh var(--pad) 0; }
+  .ed__low .ed__copy { max-width: none; }
+
+  /* book: todo apilado en celular */
+  .ed--book .bk { margin-top: 12vw; }
+  .bk-intro, .bk-photo img, .bk-pair, .bk-pt, .bk-tp { margin-left: 0; width: auto; }
+  .bk-intro, .bk-photo, .bk-pair, .bk-pt, .bk-tp, .bk-note { padding-left: var(--pad); padding-right: var(--pad); }
+  .bk-photo img { width: 100%; }
+  .bk-pair { grid-template-columns: 1fr 1fr; gap: 2vw; }
+  .bk-pt, .bk-tp { flex-direction: column; align-items: stretch; }
+  .bk-pt img, .bk-tp img { width: 100%; margin: 0; }
+  .bk-pt .bk-note, .bk-tp .bk-note { width: auto; margin: 6vw 0 0; padding: 0; }
+  .bk-tp { flex-direction: column-reverse; }
+  .bk-tp .bk-note { margin: 0 0 6vw; }
+  .bk-pt, .bk-tp, .bk-photo { padding-left: 0; padding-right: 0; }
+  .bk-intro { font-size: 14px; }
+  .bk-note h2 { font-size: 15px; margin-bottom: 3vw; }
+  .bk-quote { font-size: 12px; }
+
+  .ed__row, .ed__row--phone { grid-template-columns: 1fr; padding: 0 var(--pad); }
+  .ed__text { padding: 16vh 0 6vh; }
+  .ed__copy { font-size: 12px; }
+  .ed__row--phone { min-height: 0; padding-top: 8vh; }
+  .ed__phone { grid-column: 1; height: 60vh; justify-self: center; }
+  .ed__row--phone .ed__copy { grid-column: 1; margin: 6vh 0 0; max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed__phone, .marquee__track, .horse { animation: none; }   /* el caballo queda en el fotograma 1 */
+  html { scroll-behavior: auto; }
+}

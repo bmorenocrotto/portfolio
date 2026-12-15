@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto — Portfolio de Belén</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="project-page">
+
+  <header class="nav">
+    <nav class="nav__links">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#trabajos">Trabajos</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- El contenido se arma desde js/projects.js y js/project.js.
+       Un proyecto sin "editorial" queda en blanco, solo con la barra de datos al final. -->
+  <main class="p-main">
+    <section class="ed" id="p-editorial" hidden></section>
+
+    <!-- Datos del proyecto: siempre al final -->
+    <dl class="p-facts">
+      <div><dt>Año</dt><dd id="p-year"></dd></div>
+      <div><dt>Contexto</dt><dd id="p-context"></dd></div>
+      <div><dt id="p-role-label">Rol</dt><dd id="p-role"></dd></div>
+      <div><dt>Herramientas</dt><dd id="p-tools"></dd></div>
+    </dl>
+  </main>
+
+  <footer class="footer">Portfolio de Belén.</footer>
+
+  <script src="js/projects.js"></script>
+  <script src="js/project.js"></script>
+</body>
+</html>

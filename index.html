@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belu — Portfolio</title>
+  <meta name="description" content="Portfolio de diseño estratégico, de información y de producto." />
+
+  <!-- Tipografías: Inter (títulos) · IBM Plex Mono (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Precarga del sprite del caballo para que no aparezca a medias -->
+  <link rel="preload" as="image" href="assets/caballo/potranca_galope_lapiz_sprite.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="home">
+
+  <!-- ===== NAV ===== -->
+  <header class="nav">
+    <nav class="nav__links">
+      <a href="#inicio">Inicio</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- ===== PORTADA: caballo corriendo =====
+       Al scrollear, el caballo se va corriendo hacia la derecha (js/intro.js). -->
+  <section id="inicio" class="intro">
+    <div class="intro__stage">
+      <div class="horse" id="horse" role="img" aria-label="Caballo dibujado a lápiz corriendo"></div>
+      <p class="intro__hint">Scrolleá</p>
+    </div>
+  </section>
+
+  <!-- ===== RULETA =====
+       La sección es alta a propósito: mientras scrolleás,
+       el "escenario" queda fijo y la rueda gira. -->
+  <section id="trabajos" class="wheel-section">
+    <div class="wheel-stage">
+      <div class="ring" id="ring"></div>
+
+      <div class="wheel-center">
+        <h1 class="wheel-center__brand">Portfolio de Belén.</h1>
+        <p class="wheel-center__now"><span id="active-num">P01</span> <span id="active-title">Proyecto</span></p>
+        <p class="wheel-center__meta" id="active-meta">Categoría</p>
+        <a class="btn" id="active-link" href="#">Ver proyecto</a>
+      </div>
+
+      <p class="scroll-hint">Scrolleá para girar</p>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE MÍ ===== -->
+  <section id="sobre-mi" class="about">
+    <p class="eyebrow">Sobre mí</p>
+    <h2 class="about__statement">
+      Diseño desde la <mark>estrategia</mark>: ordeno información, construyo marcas y convierto ideas en productos que se entienden.
+    </h2>
+    <div class="about__cols">
+      <div>
+        <h3>Qué hago</h3>
+        <p>Diseño estratégico · Diseño de información · Branding · UX/UI · Web</p>
+      </div>
+      <div>
+        <h3>Con qué</h3>
+        <p>Figma · Illustrator · VS Code · GitHub · Netlify</p>
+      </div>
+      <div>
+        <h3>Además</h3>
+        <p>Lidero marketing y estrategia en una startup de logística de actividades.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section id="contacto" class="contact">
+    <p class="eyebrow">Contacto</p>
+    <a class="contact__mail" href="mailto:hola@tudominio.com">HABLEMOS</a>
+    <div class="contact__links">
+      <a href="mailto:hola@tudominio.com">hola@tudominio.com</a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+
+  <footer class="footer">Portfolio de Belén.</footer>
+
+  <script src="js/projects.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/wheel.js"></script>
+</body>
+</html>
