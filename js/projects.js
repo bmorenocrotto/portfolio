@@ -52,10 +52,9 @@ const PROJECTS = [
     designFest: true,   // muestra el sello de Design Fest
     title: "Pedalito",
     category: "App web · IA integrada",
-    year: "2026",
-    context: "Diseño de Información",
-    role: "Completar",
-    tools: ["Figma", "VS Code", "GitHub"],
+    year: "2° Semestre 2026",
+    context: "IA Aplicada al diseño de productos",
+    tools: ["Figma", "VS Code", "GitHub", "Netlify", "Vercel", "Groq"],
     summary: "Aplicación de recorridos culturales en EcoBici, con IA integrada.",
     // Layout del Figma (frame "C/Proyecto" de Pedalito)
     editorial: {
@@ -204,6 +203,13 @@ const PROJECTS = [
     role: "Identidad y desarrollo web",
     tools: ["VS Code", "GitHub", "Netlify"],
     summary: "Identidad y sitio web, diseñados y publicados de punta a punta.",
+    editorial: {
+      layout: "site",
+      url: "https://nadmana.com",
+      intro: [
+        "\"Liderar es una tarea solitaria.\" Con esa frase arranca Nadmana, una consultora que acompaña a quienes lideran empresas, equipos y proyectos a ejercer su rol de una manera más humana. Su nombre nace de una idea simple y fuerte: nadie maneja nada. Mi desafío fue que esa mirada se sintiera desde el primer clic, con una identidad y una web que transmitieran calidez y confianza, como una buena conversación, sin perder la seriedad que buscan sus clientes. Diseñé la identidad visual y desarrollé el sitio, que hoy está online en nadmana.com."
+      ]
+    },
     cover: "cover.svg",
     gallery: ["1.svg", "2.svg"],
     featured: true

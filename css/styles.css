@@ -265,14 +265,29 @@ body.home.show-nav .nav { opacity: 1; pointer-events: auto; }
 .ed__info { padding-top: 7vh; }
 .ed--split .ed__title { font-family: var(--font-mono); font-weight: 300; text-transform: none; font-size: clamp(44px, 5.6vw, 96px); margin-bottom: 1.2vh; }
 .ed__sub { font-size: clamp(16px, calc(0.82vw + 5px), 18px); }
-.ed__info-body { margin: 2.2vh 0 0 4.1vw; max-width: 29.6vw; }
+.ed__info-body { margin: 2.2vh 0 0; max-width: 29.6vw; }   /* alineado con el título y la bajada */
 .badge-df.badge-df--inline { position: static; display: block; margin-top: 4vh; width: 9.9vw; transform: rotate(0); }
 .badge-df.badge-df--inline:hover { transform: rotate(-8deg) scale(1.08); }
+
+/* Nadmana (Figma, frame 1728×1117): título + texto a la izquierda, el sitio real en un marco a la derecha */
+.ed__site {
+  min-height: 100vh; padding: 17.7vh 5.7vw 8vh;
+  display: grid; grid-template-columns: 34.8vw 1fr; column-gap: 5vw; align-items: start;
+}
+.ed--site .ed__title { font-family: var(--font-title); font-weight: 400; text-transform: none; font-size: clamp(44px, 5.6vw, 96px); margin-bottom: 4vh; }
+.ed--site .ed__copy { max-width: 26vw; }
+.ed__site-frame { position: relative; }
+.ed__site-frame iframe {
+  display: block; width: 100%; height: 28.9vw; min-height: 420px; max-height: 72vh;
+  border: 0; background: #fff;            /* el sitio se ve con sus propios colores */
+}
+.ed__site-link { display: inline-block; margin-top: 14px; font-size: 15px; letter-spacing: .08em; color: var(--muted); }
+.ed__site-link:hover { color: var(--ink); }
 
 /* Tira de personajes: se mueve de izquierda a derecha, sin parar */
 .marquee { overflow: hidden; margin-top: 5vh; }
 .marquee__track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-.marquee__track img { width: 9.6vw; height: auto; margin-right: 8.8vw; flex: none; }
+.marquee__track img { width: 9.6vw; height: auto; margin-right: 15vw; flex: none; }   /* más aire entre personajes */
 @keyframes marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
 .ed__low { padding: 31vh 0 0 4.2vw; }
@@ -327,6 +342,9 @@ body.home.show-nav .nav { opacity: 1; pointer-events: auto; }
   .about__cols, .p-facts { grid-template-columns: 1fr 1fr; }
   .about__grid { grid-template-columns: 1fr; }
   .about__photo { max-width: 280px; }
+  .ed__site { grid-template-columns: 1fr; row-gap: 6vh; padding: 12vh var(--pad) 6vh; min-height: 0; }
+  .ed--site .ed__copy { max-width: none; }
+  .ed__site-frame iframe { height: 70vh; max-height: none; }
   .about__text { justify-self: start; }
   .ed__split { padding: 12vh var(--pad) 0; grid-template-columns: 1fr; row-gap: 6vh; min-height: 0; }
   .ed__split .ed__phone { height: 60vh; justify-self: center; }

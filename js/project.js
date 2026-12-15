@@ -19,7 +19,9 @@
   $("p-context").textContent = p.context;
   // Si el proyecto tiene "team", muestra "Team" en lugar de "Rol".
   $("p-role-label").textContent = p.team ? "Team" : "Rol";
-  $("p-role").textContent = p.team || p.role;
+  $("p-role").textContent = p.team || p.role || "";
+  // Sin rol ni team (ej. Pedalito): se oculta ese dato
+  if (!p.team && !p.role) $("p-role").parentElement.hidden = true;
   $("p-tools").textContent = p.tools.join(" · ");
 
   // --- Sello Design Fest (proyectos con designFest: true) ---
@@ -36,7 +38,22 @@
   const root = $("p-editorial");
   root.hidden = false;
 
-  if (e.layout === "split") {
+  if (e.layout === "site") {
+    // Nadmana: título y texto a la izquierda; a la derecha, el sitio real dentro de un marco
+    // donde se puede scrollear y navegar (iframe).
+    root.classList.add("ed--site");
+    root.innerHTML = `
+      <div class="ed__site">
+        <div class="ed__site-info">
+          <h1 class="ed__title">${p.title}</h1>
+          ${paras(e.intro)}
+        </div>
+        <div class="ed__site-frame">
+          <iframe src="${e.url}" title="Sitio web de ${p.title}" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <a class="ed__site-link" href="${e.url}" target="_blank" rel="noopener">Abrir ${e.url.replace(/^https?:\/\//, "")} ↗</a>
+        </div>
+      </div>`;
+  } else if (e.layout === "split") {
     // Pedalito: iPhone a la izquierda, texto a la derecha, tira de personajes
     // que se mueve de izquierda a derecha en loop, y texto final abajo.
     // La secuencia se repite 2 veces: la animación mueve -50% → 0 y empalma sin saltos.
