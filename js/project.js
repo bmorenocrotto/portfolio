@@ -89,9 +89,22 @@
     const items = [...seq, ...seq]
       .map((f) => `<img src="${imgPath(p, f)}" alt="" />`).join("");
     root.classList.add("ed--split");
+    const fitDemo = () => {
+      const scr = root.querySelector(".ed__screen");
+      if (!scr) return;
+      const f = scr.querySelector("iframe");
+      const s = scr.clientWidth / 390;                    // 390 px = ancho lógico de un celular
+      f.style.width = "390px";
+      f.style.height = scr.clientHeight / s + "px";
+      f.style.transform = "scale(" + s + ")";
+    };
+    window.addEventListener("resize", fitDemo);
     root.innerHTML = `
       <div class="ed__split">
-        <img class="ed__phone" src="${imgPath(p, e.phone)}" alt="" />
+        <div class="ed__phone-wrap">
+          <img class="ed__phone" src="${imgPath(p, e.phone)}" alt="" />
+          ${e.demo ? `<div class="ed__screen"><iframe src="${e.demo}" title="Demo de ${p.title}" allow="geolocation" referrerpolicy="no-referrer"></iframe></div>` : ""}
+        </div>
         <div class="ed__info">
           <h1 class="ed__title">${p.title}</h1>
           <p class="ed__sub">${e.subtitle}</p>
@@ -103,6 +116,7 @@
       </div>
       <div class="marquee" aria-hidden="true"><div class="marquee__track">${items}</div></div>
       <div class="ed__low">${paras(e.closing)}</div>`;
+    fitDemo();
   } else if (e.layout === "book") {
     // Artistas Callejeros: fotos y textos posicionados bloque por bloque (medidas en vw)
     const img = (f) => `<img src="${imgPath(p, f)}" alt="" loading="lazy" />`;

@@ -60,6 +60,7 @@ const PROJECTS = [
     editorial: {
       layout: "split",
       phone: "marco-iphone.png",
+      demo: "https://pedalito4.netlify.app",   // la app real, dentro de la pantalla del iPhone
       // Tira de personajes que se mueve en loop (alternan en este orden)
       loop: ["personaje-1.png", "personaje-3.png"],
       subtitle: "Conocé los espacios culturales de CABA en Bici.",
