@@ -42,6 +42,19 @@
     // Fanzine 3D: se arma y se despliega al scrollear (js/zine-scroll.js)
     root.classList.add("ed--zine");
     initZine(root, { title: p.title, sheet: imgPath(p, e.sheet), poster: imgPath(p, e.poster) });
+    if (e.report) {
+      // Título + abstract + link al PDF, debajo del fanzine
+      const r = e.report;
+      const sec = document.createElement("section");
+      sec.className = "zn-report";
+      sec.innerHTML = `<h2 class="zn-report__title">${r.title}</h2><div class="zn-report__abs">${r.abstract.map((t) => `<p>${t}</p>`).join("")}</div><a class="zn-report__link" href="${imgPath(p, r.pdf)}" target="_blank" rel="noopener">${r.label} <span aria-hidden="true">↗</span></a>`;
+      root.appendChild(sec);
+    }
+  } else if (e.layout === "booklet") {
+    // Proyecto con librito: título, abstract y las páginas en grilla (3 columnas), en orden
+    root.classList.add("ed--booklet");
+    const pages = Array.from({ length: e.count }, (_, i) => String(i + 1).padStart(2, "0"));
+    root.innerHTML = `<section class="zn-report zn-report--first"><h2 class="zn-report__title">${e.title}</h2><div class="zn-report__abs">${e.abstract.map((t) => `<p>${t}</p>`).join("")}</div></section><div class="bkl">${pages.map((n, i) => `<a class="bkl__page" href="${imgPath(p, n + ".jpg")}" target="_blank" rel="noopener"><img src="${imgPath(p, n + ".jpg")}" alt="${p.title}, página ${i + 1} de ${e.count}" loading="eager" /></a>`).join("")}</div>`;
   } else if (e.layout === "photo") {
     // Fotografía: una foto ocupa toda la pantalla de fondo y arriba van los textos (la barra de datos).
     // Al scrollear, la foto se desenfoca y aparece una galería de 20 fotos (js/photo-gallery.js).

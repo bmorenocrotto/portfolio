@@ -163,16 +163,21 @@ const PROJECTS = [
     id: "P06",
     slug: "invap",
     categories: ["Futuros", "Research"],
-    thumbs: ["cover.svg", "1.svg", "2.svg"],
+    thumbs: ["01.jpg", "02.jpg", "11.jpg"],
     title: "INVAP",
     category: "Prospectiva y futuros",
     year: "Completar",
     context: "Proyecto INVAP",
     role: "Completar",
     tools: ["Completar"],
-    summary: "Proyecto de prospectiva y futuros.",
-    cover: "cover.svg",
-    gallery: ["1.svg", "2.svg"],
+    summary: "El futuro de la energía: proyecto de prospectiva para INVAP.",
+    editorial: {
+      layout: "booklet", count: 12,
+      title: "El futuro de la energía - INVAP",
+      abstract: ["Proyecto de prospectiva para INVAP. Partimos de una pregunta enorme: ¿cuál es el futuro de la energía? Primero mapeamos el ecosistema de nuestro cliente con tres herramientas —sectografía, futugrama y cronolínea— y elegimos la energía nuclear justamente por su tensión: una promesa y una advertencia al mismo tiempo.","Con ese recorrido construimos Patagonia Gaia, un escenario inmersivo: una ciudad patagónica reconstruida tras la crisis energética de 2090, alimentada por una red de reactores modulares pequeños e integrada con la naturaleza. Nos propusimos resignificar lo nuclear, sacarlo del imaginario de amenaza y llevarlo a uno basado en la regeneración, la ética y el equilibrio."]
+    },
+    cover: "01.jpg",
+    gallery: ["01.jpg"],
     featured: true
   },
   {
@@ -262,7 +267,15 @@ const PROJECTS = [
     team: "Acin, Díaz Manini, Moreno Crotto y Sangra",
     tools: ["Completar"],
     summary: "¿Cuál es el futuro de la educación en C.A.B.A. en 2037? Un experimento con grupos mixtos y un fanzine de 8 páginas.",
-    editorial: { layout: "zine", sheet: "zine.jpg", poster: "poster.jpg" },
+    editorial: {
+      layout: "zine", sheet: "zine.jpg", poster: "poster.jpg",
+      report: {
+        title: "Escenarios Futuros sobre la educación",
+        abstract: ["Este trabajo parte de un análisis PESTEL sobre la educación secundaria en CABA hacia 2037, que identificó dos tendencias centrales: la caída de la natalidad y la incorporación de la inteligencia artificial al aprendizaje. A partir de ahí nos preguntamos qué hacen los estudiantes cuando reciben una respuesta de IA que parece correcta: ¿la adoptan, la cuestionan o la transforman? ¿Cambia algo si el grupo mezcla carreras?", "Para responderlo, diseñamos un experimento con 13 estudiantes de la Universidad de San Andrés de Ingeniería en IA, Diseño y Economía, organizados en tres grupos de una sola carrera y un grupo mixto. Todos recibieron el mismo caso sobre el financiamiento universitario en la Argentina de 2040 y una respuesta de IA con fallas ocultas a propósito. Ningún grupo adoptó la respuesta tal cual: Economía la transformó, Diseño la dejó de lado e Ingeniería la corrigió punto por punto. Cada carrera detectó fallas distintas, y el grupo mixto integró esas miradas en una propuesta que contemplaba a las personas, el financiamiento y la evaluación. Los resultados sugieren que el juicio crítico frente a la IA se fortalece cuando se construye en red, y que el desacuerdo entre marcos distintos es lo que hace avanzar al grupo."],
+        pdf: "ensayo.pdf",
+        label: "Leer el ensayo completo (PDF)"
+      }
+    },
     cover: "poster.jpg",
     gallery: ["zine.jpg"],
     featured: true

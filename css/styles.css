@@ -557,3 +557,23 @@ body.home.show-nav .nav { opacity: 1; pointer-events: auto; }
   .contact__mail:hover { letter-spacing: -0.04em; }
   .badge-df:hover { transform: rotate(12deg); }
 }
+
+/* Ensayo del fanzine (P10): título, abstract y link al PDF debajo del fanzine */
+.zn-report { padding: 14vh var(--pad) 10vh; border-top: 1px solid var(--line); }
+.zn-report__title { font-family: var(--font-title); font-weight: 500; font-size: clamp(32px, 4.4vw, 76px); letter-spacing: -0.02em; line-height: 1.05; max-width: 18ch; margin-bottom: 5vh; }
+.zn-report__abs { display: grid; gap: 1.4em; max-width: 68ch; font-size: clamp(16px, calc(0.82vw + 5px), 18px); line-height: 1.6; color: var(--ink); }
+.zn-report__link { display: inline-block; margin-top: 5vh; padding-bottom: 3px; border-bottom: 1px solid var(--ink); font-size: 17px; }
+.zn-report__link:hover { color: var(--muted); border-color: var(--muted); }
+
+/* Librito (INVAP): título + abstract y las páginas en 3 columnas */
+.zn-report--first { border-top: 0; padding-top: 20vh; }
+.bkl { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 28px); padding: 0 var(--pad) 8vh; }
+.bkl__page { display: block; background: var(--soft); overflow: hidden; }
+.bkl__page img { width: 100%; height: auto; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.bkl__page:hover img { transform: scale(1.03); }
+@media (max-width: 800px) {
+  .zn-report { padding: 10vh var(--pad) 8vh; }
+  .zn-report--first { padding-top: 14vh; }
+  .bkl { grid-template-columns: 1fr; }
+}
+@media (hover: none) { .bkl__page:hover img { transform: none; } }
