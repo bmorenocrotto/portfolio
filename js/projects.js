@@ -207,7 +207,7 @@ const PROJECTS = [
         "Lechuza sobre un poste de alambrado al atardecer, con el campo desenfocado de fondo"
       ]
     },
-    cover: "cover.svg",
+    cover: "fondo.jpg",
     gallery: ["1.svg", "2.svg"],
     featured: true
   },

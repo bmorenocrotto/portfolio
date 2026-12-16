@@ -83,7 +83,7 @@
   function measure() {
     var w = stage.clientWidth, h = stage.clientHeight;
     var mobile = w < 800;
-    R = Math.min(w, h) * (mobile ? 0.34 : 0.3);
+    R = Math.min(w, h) * (mobile ? 0.38 : 0.3);
     tileW = Math.max(34, R * 0.24);
     tileH = tileW * 100 / 56;
     view.style.setProperty("--tile-w", tileW + "px");
@@ -91,13 +91,7 @@
     view.style.perspective = (R * 4) + "px";
   }
 
-  /* ---------- 3) Posiciones: esfera o anillo ---------- */
-  function matches(t) {
-    if (!activeTag) return true;
-    var cats = t.project.categories || [];
-    return activeTag.tags.some(function (c) { return cats.indexOf(c) !== -1; });
-  }
-
+  /* ---------- 3) Posiciones sobre la esfera ---------- */
   // El transform SIEMPRE tiene las mismas 4 funciones, en el mismo orden,
   // así CSS puede animar de una posición a otra sin saltos.
   function tf(theta, phi, radius, scale) {
@@ -105,22 +99,10 @@
   }
 
   function applyLayout() {
-    var matched = tiles.filter(matches);
-    var m = matched.length;
-    var ringR = Math.max(R, m * tileW * 1.35 / (2 * Math.PI));
-    var k = 0;
     tiles.forEach(function (t) {
-      var on = matches(t);
-      t.el.classList.toggle("is-off", !on);
-      t.el.tabIndex = (on && t.first) ? 0 : -1;
+      t.el.tabIndex = t.first ? 0 : -1;            // solo la primera miniatura de cada proyecto se alcanza con Tab
       if (!introDone) return;                      // antes de la intro no movemos nada
-      if (!activeTag) {
-        t.el.style.transform = tf(t.theta, t.phi, R, 1);          // esfera completa
-      } else if (on) {
-        t.el.style.transform = tf(2 * Math.PI * (k++) / m, 0, ringR, 1);   // anillo
-      } else {
-        t.el.style.transform = tf(t.theta, t.phi, R, 0.05);       // se encoge en su lugar
-      }
+      t.el.style.transform = tf(t.theta, t.phi, R, 1);
     });
   }
 
@@ -167,10 +149,53 @@
     pills.push({ el: b, f: f });
   });
 
+  /* Con un filtro (Apps / Webs, Fotografía…) la esfera se funde y aparecen tarjetas:
+     la portada en un rectángulo horizontal y el título abajo. "Todo" vuelve a la esfera. */
+  var cards = document.createElement("div");
+  cards.className = "cards";
+  cards.id = "cards";
+  stage.appendChild(cards);
+
+  function coverOf(p) {                            // la portada real; si es un placeholder .svg, la primera foto real
+    var isSvg = function (f) { return /\.svg$/i.test(f); };
+    if (p.cover && !isSvg(p.cover)) return p.cover;
+    var real = (p.thumbs || []).filter(function (f) { return !isSvg(f); })[0];
+    return real || p.cover;
+  }
+
+  function renderCards(f) {
+    cards.innerHTML = "";
+    var grid = document.createElement("div");
+    grid.className = "cards__grid";
+    PROJECTS.filter(function (p) {
+      var cats = p.categories || [];
+      return f.tags.some(function (c) { return cats.indexOf(c) !== -1; });
+    }).forEach(function (p) {
+      var a = document.createElement("a");
+      a.className = "card";
+      a.href = "project.html?p=" + encodeURIComponent(p.slug);
+      var box = document.createElement("span");
+      box.className = "card__img";
+      var img = document.createElement("img");
+      img.src = imgPath(p, coverOf(p));
+      img.alt = "";
+      img.draggable = false;
+      box.appendChild(img);
+      var title = document.createElement("span");
+      title.className = "card__title";
+      title.textContent = p.title;
+      a.appendChild(box);
+      a.appendChild(title);
+      grid.appendChild(a);
+    });
+    cards.appendChild(grid);
+  }
+
   function setTag(f, silent) {
-    activeTag = f.tags ? f : null;                 // null = mostrar todo
+    activeTag = f.tags ? f : null;                 // null = mostrar la esfera completa
     pills.forEach(function (p) { p.el.setAttribute("aria-pressed", p.f === f ? "true" : "false"); });
-    applyLayout();
+    stage.classList.toggle("is-cards", !!activeTag);
+    if (activeTag) { renderCards(activeTag); setHover(null); } else { cards.innerHTML = ""; }
     if (!silent) {
       try {                                        // en file:// el navegador puede negarse
         var url = new URL(window.location.href);
@@ -300,8 +325,6 @@
       var decay = Math.exp(-3 * dt);
       vy *= decay; vx *= decay;
       if (!reduceMotion) ry += (hovering ? 0.04 : 0.15) * dt;   // auto-rotación lenta
-      var targetRx = activeTag ? 0.12 : rx;              // con filtro, el anillo se acomoda suavemente
-      rx += (targetRx - rx) * Math.min(1, dt * 3);
     }
     rx = Math.max(-1.25, Math.min(1.25, rx));
     render();
@@ -321,6 +344,7 @@
 
   /* ---------- 10) Arranque ---------- */
   measure();
+  applyLayout();                   // deja solo una miniatura por proyecto alcanzable con Tab
   render();
   window.addEventListener("resize", function () { measure(); applyLayout(); });
 })();
